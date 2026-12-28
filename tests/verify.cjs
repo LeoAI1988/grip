@@ -37,7 +37,7 @@ const html=body('docs/index.html').toString()
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(a=>a[1])
 assert.equal(ids.length,new Set(ids).size)
 for(const [,link] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
-  if(link.startsWith('./'))present('docs/'+link+(link.endsWith('/')?'index.html':''))
+  if(link.startsWith('./'))present('docs/'+link.split('?')[0]+(link.endsWith('/')?'index.html':''))
   else if(link[0]==='#'&&link.length>1)assert.ok(ids.includes(link.slice(1)),link)
 }
 for(const t of ['docs/assets/site.js','README.md'])assert.ok(body(t).toString().includes(data.install))

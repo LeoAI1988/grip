@@ -6,13 +6,19 @@ export function gallery({photos},openPrompt){
  const thumb=p=>'./preview/'+p.file.replace(/\.[^.]+$/,'')
  const name=p=>p.phase==='pin'?'获胜':'起始'
  const alt=p=>`${name(p)} · ${p.key}。${p.desc}`
- let active=1,large=null,macro=false,fromShelf=false
+ let active=1,large=null,macro=false,fromShelf=false,requestNo=0
  function choose(n,scroll=true){
    active=(n+6)%7+1
    const p=photos[active-1],tile=$('#frame'+active)
    press('.frame-btn',tile)
    $('#index').textContent=pad(active)
-   $('#hero').src=thumb(p)+'.webp'
+   const next=thumb(p)+'.webp'
+   if(!$('#hero').src.endsWith(next.slice(1))){
+     $('#hero').src=thumb(p)+'-sm.webp'
+     const fresh=new Image()
+     fresh.onload=()=>{if(active===n||active===p.id)$('#hero').src=next}
+     fresh.src=next
+   }
    $('#hero').alt=alt(p)
    $('#hero').classList.remove('reveal')
    requestAnimationFrame(()=>$('#hero').classList.add('reveal'))
@@ -56,7 +62,16 @@ export function gallery({photos},openPrompt){
    pic.alt=large?alt(large):desc
    $('#lightCaption').textContent=large?large.desc:({ready:'按第五组同一工程补做。用于新任务的开局参考。',middle:'按第五组同一工程补做，供观察过渡姿态。',win:'第五组生成实际使用的动作参考。',grip:'第四组生成实际使用的手部结构参考。',cast:'人物参考，从左至右是儿子、旁观者和父亲。','identity-start':'第二组使用的人物与场景参考，未计入七张入选图。'}[source]||'第五组模型的辅助机位，供观察空间关系。')
    const url=large?'./images/'+large.file:detail(source)
-   pic.src=url;$('#downloadLight').href=url
+   // Open immediately at screen resolution. Upgrade only if this is still the selected photo.
+   const serial=++requestNo
+   const mid=large?thumb(large)+'.webp':'./preview/'+source+'.webp'
+   pic.src=mid
+   $('#downloadLight').href=url
+   if(url!==mid){
+     const hd=new Image()
+     hd.onload=()=>{if(serial===requestNo&&light.open)pic.src=url}
+     hd.src=url
+   }
    if(!light.open)light.showModal()
    resizeLight()
  }

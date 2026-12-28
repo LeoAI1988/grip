@@ -29,7 +29,7 @@ movie.onclose=()=>video.pause()
 let load
 function startRig(){
  if(!load)load=new Promise((resolve,reject)=>{
-  const s=document.createElement('script');s.src='./assets/viewer.js'
+  const s=document.createElement('script');s.src='./assets/viewer.js?v=2'
   s.onload=()=>window.initRig().then(resolve,reject);s.onerror=reject;document.head.append(s)
  }).catch(()=>{
   const hint=$('#loadState');hint.hidden=false

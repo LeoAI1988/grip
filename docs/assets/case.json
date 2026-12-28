@@ -1,5 +1,5 @@
 {
- "install": "npx -y skills@1.4.4 add LeoAI1988/grip --skill arm-wrestling --agent codex --global --yes",
+ "install": "npx -y skills@1.4.4 add https://github.com/LeoAI1988/grip/tree/skill -a codex -g -y",
  "demo": "使用 $arm-wrestling，按《我赢了我爸》的示例做两张 16:9 写实分镜。左侧成年儿子赢，右侧父亲输，双方都用右手。先看三维参考，再分别生成起始和获胜画面。并排检查两张图的握法、肘尖、父亲肩背和头颈。",
  "history": {
   "2": {

@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {$,$$,press,onAll,pad,icon,rangeProgress} from './ui.js'
 import {software} from './software.js'
+import {loadPair} from './unpack.js'
 const vec=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z)
 const world=([x,y,z])=>vec(x/1000,z/1000,-y/1000)
 const rad=deg=>deg*Math.PI/180
@@ -22,7 +23,7 @@ window.initRig=async function(){
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.001,30)
  const [anatomy,gltf]=await Promise.all([
    fetch('./models/motion.json').then(r=>r.json()),
-   new GLTFLoader().loadAsync('./models/pair.glb',e=>{if(e.lengthComputable)msg.textContent='载入模型 '+Math.round(e.loaded*100/e.total)+'%'})
+   loadPair(new GLTFLoader(),msg)
  ])
  scene.add(gltf.scene)
  const parts=gltf.scene.children,ref=Object.fromEntries(parts.map(m=>[m.name,m]))

@@ -18,10 +18,10 @@
 
 ## 安装 Skill
 
-终端需可用的 Git、Node.js 与 npx。在新会话里使用。安装指令会写入当前用户的全局技能目录。
+终端需可用的 Git、Node.js 与 npx。在新会话里使用。安装指令从同一仓库的 skill 分支单独下载技能，写入当前用户的全局技能目录。该分支和主分支的 skills 目录内容一致。
 
 ```sh
-npx -y skills@1.4.4 add LeoAI1988/grip --skill arm-wrestling --agent codex --global --yes
+npx -y skills@1.4.4 add https://github.com/LeoAI1988/grip/tree/skill -a codex -g -y
 ```
 
 ```text
@@ -54,4 +54,4 @@ npm run check
 python -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
-浏览器打开 http://127.0.0.1:8080/ 。直接双击 HTML 时部分浏览器会限制三维文件加载。见[素材与许可](THIRD_PARTY_NOTICES.md)。
+浏览器打开 http://127.0.0.1:8080/ 。网页优先加载精简后的 pair.bin，GLB 原件保留完整精度。直接双击 HTML 时部分浏览器会限制三维文件加载。见[素材与许可](THIRD_PARTY_NOTICES.md)。
