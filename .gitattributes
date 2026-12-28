@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.mp4 binary
+*.woff2 binary
+*.glb binary
+*.blend binary
+docs/assets/*.js -diff linguist-generated=true
+docs/models/motion.json -diff linguist-generated=true

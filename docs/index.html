@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我赢了我爸 · 掰手腕 | 分镜实验室</title>
+<meta name="description" content="从父子掰手腕的七张入选画面，拆解两只右手怎样握、肩背如何跟着动。旋转三维模型，回看原始输入，复制提示词和 Skill 安装命令。">
+<meta name="theme-color" content="#151513">
+<meta property="og:title" content="我赢了我爸 · 掰手腕分镜实验室">
+<meta property="og:image" content="https://leoai1988.github.io/grip/preview/05_NanoBanana3.webp">
+<meta property="og:description" content="七张分镜，两个右肘，一个共同握点。">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/song.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./preview/05_NanoBanana3.webp" as="image">
+<link rel="stylesheet" href="./assets/style.css">
+<script src="./assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#gallery">跳到分镜</a>
+<header class="mast"><div class="wrap top">
+  <a class="brand" href="#gallery"><img src="./icon.svg" width="33" height="33" alt="">分镜实验室</a>
+  <nav aria-label="页内导航" id="nav"><a href="#gallery" class="on">入选分镜</a><a href="#model">三维推演</a><a href="#workflow">制作流程</a><a href="#prompts">提示词</a></nav>
+  <a class="get" href="#skill"><i data-i="box"></i>安装 Skill</a>
+  <button type="button" class="squared menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button>
+</div></header>
+<main>
+<section id="gallery" class="wrap gallery" aria-label="入选分镜">
+  <div class="feature">
+    <div class="lede">
+      <div class="eyebrow"><span></span>双人动作研究<i></i>掰手腕</div>
+      <h1>我赢了我爸</h1>
+      <p class="intro">从两只右手握紧，到父亲的手背触桌。<br class="wide">用七张分镜，拆解握法、支点和肩背联动。</p>
+      <div class="hero-actions">
+        <a href="#model" id="showMotion" class="btn primary"><i data-i="play"></i>播放三维推演</a>
+        <button class="btn" id="showOriginal"><i data-i="prompt"></i>本图提示词</button>
+      </div>
+      <div class="insight" aria-live="polite" aria-atomic="true">
+        <div class="insight-head"><span id="index" class="mono">01</span><span class="mute mono">/ 07</span><h3 id="key">看父亲的肩线</h3></div>
+        <p id="caption"></p>
+      </div>
+    </div>
+    <figure class="feature-art">
+      <div class="photo-view">
+        <button type="button" id="magnify" aria-label="放大查看当前分镜">
+          <img fetchpriority="high" id="hero" src="./preview/05_NanoBanana3.webp" width="1600" height="900" alt="红背心儿子将父亲的右手压到木桌，后面的人开怀大笑">
+        </button>
+        <div class="badge"><span class="square-dot"></span><span id="phase">获胜</span></div>
+        <button class="float-btn" id="expand" aria-label="全屏看图" title="全屏看图"><i data-i="expand"></i></button>
+      </div>
+      <figcaption class="image-info">
+        <div class="model-meta"><b id="modelName">Nano Banana 3</b><span class="mono" id="resolution">2720 × 1530</span></div>
+        <div class="info-actions">
+          <button class="minor" id="zoomhand"><i data-i="zoom"></i>看握点</button>
+          <a class="minor" id="downloadPhoto" href="./images/05_NanoBanana3.jpg" download><i data-i="download"></i>原图</a>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="shelf">
+    <div class="shelf-title">
+      <h2><i data-i="film"></i>入选分镜</h2><span class="mute">4 张获胜 · 3 张起始</span>
+      <button type="button" class="minor gold compare-btn"><i data-i="split"></i>对照起始与获胜</button>
+      <div class="arrows"><button class="squared" data-step="-1" aria-label="上一张"><i data-i="left"></i></button><button class="squared" data-step="1" aria-label="下一张"><i data-i="right"></i></button></div>
+    </div>
+    <div id="frames" aria-label="切换分镜"></div>
+  </div>
+</section>
+
+<section id="model" class="chapter"><div class="wrap">
+  <div class="section-title"><div><div class="kicker"><span>01</span> 三维推演</div><h2>两只手，怎么一起落桌？</h2></div>
+    <p>拖动模型换个角度看。先盯住两个肘尖，再看右侧父亲的肩、胸和头，怎样跟着握点一起转。</p></div>
+  <div class="model-block">
+    <div id="stage">
+      <div class="camera-bar" aria-label="三维预设机位">
+        <button data-view="main" aria-pressed="true">全景</button><button data-view="top">俯视</button><button data-view="arms">双肘</button><button data-view="grip">握点反面</button><button data-view="side">父亲肩线</button>
+        <button class="squared" id="resetView" title="恢复默认机位" aria-label="恢复默认机位"><i data-i="reset"></i></button>
+      </div>
+      <div class="viewport" id="viewport">
+        <img src="./preview/win.webp" class="wait-still" loading="lazy" alt="获胜三维全景">
+        <canvas id="three" tabindex="0" aria-label="三维父子模型，可用鼠标拖拽、滚轮缩放，也可按方向键旋转，加减键缩放"></canvas>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <span class="loading" id="loadState" role="status">加载三维模型</span>
+        <div class="view-legend"><span class="warm">儿子</span><span class="cool">父亲</span></div>
+        <div class="zoom-stack"><button class="squared" title="拉近" aria-label="拉近" data-zoom="1.25"><i data-i="plus"></i></button><button class="squared" title="拉远" aria-label="拉远" data-zoom="0.8"><i data-i="minus"></i></button></div>
+        <div class="drag-hint" id="dragHint"><i data-i="orbit"></i>拖动旋转 · 双指或滚轮缩放</div>
+        <button class="squared" id="stageSize" aria-label="放大三维视图" title="放大三维视图"><i data-i="expand"></i></button>
+      </div>
+      <div class="transport">
+        <button id="play" class="round" aria-label="播放动作"><i data-i="play"></i></button>
+        <div class="scrub"><input type="range" id="timeline" aria-label="动作进度" min="0" max="480" value="480">
+          <div class="ticks"><button data-t="0">起始</button><button data-t=".5">下压</button><button data-t="1">触桌</button></div>
+        </div>
+        <button class="speed" id="speed" aria-label="播放速度">1×</button>
+      </div>
+    </div>
+    <aside class="guide">
+      <div class="subhead"><span id="frameNo" class="mono">49 / 49</span><div class="bar"></div><span id="angle" class="mono">87.8°</span></div>
+      <h3 id="moveName">手背刚好触桌</h3>
+      <p id="moveTip">儿子的手掌在上。父亲的手指从下方弯回来，手背贴桌，远端右肩低于近处左肩。</p>
+      <div class="meter-set">
+        <div><span>父亲手部最低点距桌</span><b id="clearance">0 mm</b></div>
+        <div><span>父亲右肩相对起始</span><b id="shoulder">↓ 116 mm</b></div>
+        <div><span>两肘中心距</span><b>232 mm</b></div>
+      </div>
+      <div class="switches">
+        <label><input id="skeleton" type="checkbox" role="switch"><span>显示骨架</span></label>
+        <label><input id="contacts" type="checkbox" role="switch"><span>标出接触点</span></label>
+        <label><input id="apart" type="checkbox" role="switch"><span>分开看手型</span></label>
+      </div>
+      <p class="fine" id="modelNote">数值来自这套模型。转角以起始为零，沿两肘连线转动。</p>
+    </aside>
+  </div>
+  <div class="model-links">
+    <button class="minor gold" id="watch"><i data-i="play"></i>观看同机位动画</button>
+    <button class="minor" id="seeTransformation"><i data-i="split"></i>对照三维底图和成片</button>
+    <a class="minor" href="./models/pair.glb" download><i data-i="download"></i>三维模型 <small>GLB</small></a>
+    <a class="minor" href="./models/shot-05.blend" download><i data-i="download"></i>五机位工程 <small>Blender</small></a>
+  </div>
+  <details class="technical"><summary>这套模型如何搭建，又能验证什么？</summary>
+    <div class="explain">
+      <article><button class="fig" data-large="back"><img loading="lazy" src="./preview/back.webp" alt="从背面看父亲的四指回扣"></button><h3>先把手握上</h3><p>从同一副右手网格出发，转动其中一只去迎合另一只。调整拇指、四指和掌面，选取 16 对相互接触的表面点。反打检查拇指根和回扣的指尖。</p></article>
+      <article><button class="fig" data-large="overhead"><img loading="lazy" src="./preview/overhead.webp" alt="俯视两条右前臂形成的三角形"></button><h3>让前臂绕两肘转动</h3><p>两条右前臂在模型里各长 244 毫米。把两肘连线当作转轴，握点沿弧线下落。正面看似变短的前臂，俯视时仍有完整的长度。</p></article>
+      <article><button class="fig" data-large="shoulders"><img loading="lazy" src="./preview/shoulders.webp" alt="父亲远侧右肩下沉、左肩较高"></button><h3>让肩背接上手臂</h3><p>保持上臂长度，按肘的位置摆肩，再连上胸廓、颈和头。这里模拟了 49 个关键姿态。第五组实际用了终点，开局和中间动作由同一工程补做。</p></article>
+    </div>
+    <p class="fine">在整段弧线上另取 181 个位置，检查 16 对点是否重合、肘部与桌面间隙及手部最低点。分开看手型仅用于观察。模型是几何推演，不计算肌肉受力，也无法证明某张成图被挡住的手指全都正确。<a href="./models/motion.json" download>下载关节与测量数据</a></p>
+  </details>
+</div></section>
+
+<section id="workflow" class="chapter"><div class="wrap">
+  <div class="section-title"><div><div class="kicker"><span>02</span> 制作流程</div><h2>从实拍到入选分镜</h2></div><p>这次最有用的一步，是把动作和人物分成两张参考图。先让两个人做对同一个动作，再把他们换成故事里的人。</p></div>
+  <div class="steps">
+    <div class="steps-list" id="steps">
+      <button data-stepview="0" aria-pressed="true"><small>01</small><span>看实拍，找固定点</span><i data-i="right"></i></button>
+      <button data-stepview="1"><small>02</small><span>摆好两个完整的人</span><i data-i="right"></i></button>
+      <button data-stepview="2"><small>03</small><span>分开动作图和人物图</span><i data-i="right"></i></button>
+      <button data-stepview="3"><small>04</small><span>分别生成，按画面选片</span><i data-i="right"></i></button>
+      <button data-stepview="4"><small>05</small><span>按错误的位置返修</span><i data-i="right"></i></button>
+    </div>
+    <div class="step-body">
+      <article data-detail="0">
+        <h3>当右腕下降时，右肘移动了多少？</h3>
+        <p>拖动第 52 至 78 帧的实拍骨架。蓝色是右侧负方。第 52 到 70 帧，他的右腕在画面里下降约 100 像素，右肘只下降约 0.3 像素。头颈跟着身体转，不能只要求脸往画面右边移。</p>
+        <div class="trace">
+          <div class="trace-surface"><svg id="tracked" role="img" aria-label="双方肩膀、头部及右臂的实拍关节点" viewBox="0 0 1120 565"></svg>
+            <div class="trace-data"><span>右侧人物 · 相对第 52 帧</span><div>右腕纵移 <b id="watchW"></b></div><div>右肘纵移 <b id="watchE"></b></div><div>左肩比右肩高 <b id="watchS"></b></div></div>
+          </div>
+          <div class="trace-control"><button id="tracePlay" class="squared" aria-label="慢放实拍骨架"><i data-i="play"></i></button><input type="range" min="52" max="78" value="70" id="traceTime" aria-label="实拍帧号"><span id="traceFrame" class="mono"></span></div>
+        </div>
+        <p class="fine">取自 <a href="https://www.pexels.com/video/7254274/" target="_blank" rel="noopener">Pexels 7254274 ↗</a>，25 帧/秒，按 1536 × 810 测量。MediaPipe Pose Full 的二维估计会受遮挡和缩放影响。腕点连线无法还原交握的手指。</p>
+      </article>
+      <article data-detail="1" hidden>
+        <h3>两个肘尖定住，握点走弧线</h3>
+        <p>开局时两只右手立起来，掌心相贴，拇指根互扣，四指弯回对方手背。保持这个握法一起往下转，到父亲手背接触桌面才停。</p>
+        <div class="film-trio">
+          <button class="fig" data-large="ready"><img loading="lazy" src="./preview/ready.webp" alt="起始全景"><span>起始</span></button>
+          <button class="fig" data-large="middle"><img loading="lazy" src="./preview/middle.webp" alt="下压半程"><span>下压</span></button>
+          <button class="fig" data-large="win"><img loading="lazy" src="./preview/win.webp" alt="获胜瞬间"><span>触桌</span></button>
+        </div>
+        <p>从父亲的袖口沿上臂找到右肘，再沿前臂找到手腕。确认他侧身，远侧的右肩低，近处的左肩高，头和胸口顺着右臂转。头、肩还留在原地时，整个人都要重摆。</p>
+        <a class="minor gold" href="#model">转到俯视看两肘 <i data-i="up"></i></a>
+      </article>
+      <article data-detail="2" hidden>
+        <h3>图一管动作和机位，图二管长相和衣服</h3>
+        <p>以第五组为例。把获胜三维分镜放第一张，三人肖像放第二张。旧的开局全图会把直立的前臂也带回来。给肖像时，尽量排除与目标冲突的肢体。</p>
+        <div class="film-duo"><button class="fig" data-large="win"><img loading="lazy" src="./preview/win.webp" alt="获胜三维分镜"><span>图一 · 三维全景</span></button><button class="fig" data-large="cast"><img loading="lazy" src="./preview/cast.webp" alt="儿子、旁观者、父亲的肖像"><span>图二 · 三人肖像</span></button></div>
+        <p>换成起始镜头时，只换第一张动作参考和相应文字。两张成图再对一遍窗格、桌沿、人物衣着和肘尖的位置。</p>
+        <button class="minor gold" data-go="pin">获取图片与获胜提示词 <i data-i="right"></i></button>
+      </article>
+      <article data-detail="3" hidden>
+        <h3>同样的两张图，同样的词，两个阶段</h3>
+        <p>六组测试，每组给三家模型相同的参考图和原词。第五组里，即梦画出了可以用的开局，Nano Banana 画出了获胜。两张图都入选了。</p>
+        <div class="film-duo"><button class="fig" data-photo="7"><img loading="lazy" src="./preview/05_Seedream5.5.webp" alt="即梦生成的起始"><span>07 · 即梦 Seedream 5.5</span></button><button class="fig" data-photo="1"><img loading="lazy" src="./preview/05_NanoBanana3.webp" alt="Nano Banana 生成的获胜"><span>01 · Nano Banana 3</span></button></div>
+        <p>原词要的是获胜。下次直接分别写起始和获胜，生成后按看得见的内容留片。这组样本不足以给模型排名。两张图的窗框、旁观者和手肘位置有差别，做连续镜头前仍需对齐。</p>
+        <button class="minor gold compare-btn"><i data-i="split"></i>滑动比较这两张</button>
+      </article>
+      <article data-detail="4" hidden>
+        <h3>先看全身，再决定要不要局部修</h3>
+        <p>第四组以入选的 04 为底图，加一张手肘近景。要求机位略抬高、移开遮挡的空闲手，让手、腕、前臂和肘一起重画。02 是 OpenAI Image 的结果，03 来自 Nano Banana 3。</p>
+        <div class="film-trio"><button class="fig" data-photo="4"><img loading="lazy" src="./preview/03_NanoBanana3.webp" alt="第四组底图"><span>04 · 待修底图</span></button><button class="fig" data-large="grip"><img loading="lazy" src="./preview/grip.webp" alt="手部结构图"><span>双手与双肘</span></button><button class="fig" data-photo="2"><img loading="lazy" src="./preview/04_OpenAI-Image.webp" alt="修正结果之一"><span>02 · 修正后</span></button></div>
+        <p>手指被挡住时换角度，分不清哪条臂属于谁时连同前臂一起修。如果肩、胸、头的方向都错了，回到上一步重摆全身。单改拳头接不回整条动作。</p>
+        <button class="minor gold" data-go="fix">查看修正用词 <i data-i="right"></i></button>
+      </article>
+    </div>
+  </div>
+  <details class="technical" id="experiments"><summary>六组试验用了哪些输入？</summary>
+    <p>同组的三家模型使用相同的两张图、相同的顺序和文字。每家每组各生成一张。表中只标出这次选中的七张，点击编号可查看原图。</p>
+    <div class="experiment-list">
+      <div class="legend"><span>组</span><b>图一</b><b>图二</b><b>入选画面</b></div>
+      <div><span>01</span><span>开局人物全图</span><span>获胜实拍</span><span>—</span></div>
+      <div><span>02</span><span>获胜实拍</span><span>开局人物全图</span><span><button data-photo="5">05 起始</button></span></div>
+      <div><span>03</span><span>获胜实拍</span><span>三人肖像</span><span><button data-photo="4">04 获胜</button><button data-photo="6">06 起始</button></span></div>
+      <div><span>04</span><span>入选画面 04</span><span>双手与两肘近景</span><span><button data-photo="2">02 获胜</button><button data-photo="3">03 获胜</button></span></div>
+      <div><span>05</span><span>三维全景</span><span>三人肖像</span><span><button data-photo="1">01 获胜</button><button data-photo="7">07 起始</button></span></div>
+      <div><span>06</span><span>三维近景</span><span>三人肖像</span><span>—</span></div>
+    </div>
+    <p class="fine">第一、二组调换参考图时也改了文案。第二、三组只换第二张图，第四组用第三组的 Nano Banana 成图继续修。第五、六组用相同的文字换三维分镜。起始 05、06、07 都来自即梦，获胜 01、03、04 来自 Nano Banana，02 来自 OpenAI Image。样本很少，不能从入选数推断生成成功率。</p>
+  </details>
+  <details class="technical"><summary>实拍来源、姿态检测与开源项目</summary>
+    <div class="sources">
+      <p><b>找角度</b>正向参考用 <a target="_blank" rel="noopener" href="https://www.pexels.com/video/7254274/">7254274</a> 第 71 帧。另用 <a target="_blank" rel="noopener" href="https://www.pexels.com/video/7254271/">7254271</a> 反向胜负片段检查视角缩短。后段有肘尖抬起和手被挡住的情况，不能直接当作触桌标准。</p>
+      <p><b>找关节</b>用 <a target="_blank" rel="noopener" href="https://github.com/IDEA-Research/DWPose">DWPose</a> 和 <a target="_blank" rel="noopener" href="https://github.com/google-ai-edge/mediapipe">MediaPipe</a> 对照肩、肘、腕。手部检测阈值分别取 0.5 和 0.3，27 帧握手区均未同时识别两只参赛手。<a id="csv" href="#" download="joints.csv">下载逐帧测量表</a></p>
+      <p><b>补足遮挡</b>参考 <a target="_blank" rel="noopener" href="https://github.com/immersive-web/webxr-input-profiles">WebXR Input Profiles</a> 的右手网格，为这场戏单独调整握法和接触。三维模型可从背面检查手型。实拍的二维关节数据和三维轨迹分别建模，不能互换。</p>
+    </div>
+  </details>
+</div></section>
+
+<section id="prompts" class="chapter"><div class="wrap">
+  <div class="section-title"><div><div class="kicker"><span>03</span> 提示词</div><h2>选好镜头，带走整套输入</h2></div>
+    <p>做新图用“推荐模板”。想查某张分镜当时怎么做，切到“实测原词”。每套都按提交顺序列出了参考图。</p></div>
+  <div class="library">
+    <div class="modes">
+      <button data-mode="template" aria-pressed="true">推荐模板</button>
+      <button data-mode="history">实测原词<span>7</span></button>
+    </div>
+    <div class="prompt-choices" id="choices"></div>
+    <div class="workbench">
+      <div class="inputs">
+        <h3>参考图顺序</h3>
+        <div id="refs"></div>
+        <p class="fine" id="shotHint"></p>
+        <details id="personalize">
+          <summary>改成我的人物和场景</summary>
+          <form autocomplete="off" id="custom">
+            <label>左侧胜方<input type="text" name="left" maxlength="110"></label>
+            <label>右侧负方<input type="text" name="right" maxlength="110"></label>
+            <label id="observerLabel">后方旁观者<input type="text" name="observer" maxlength="110"></label>
+            <label>场景<textarea name="scene" rows="3" maxlength="360"></textarea></label>
+            <label class="check"><input type="checkbox" name="two">只保留两位参赛者</label>
+            <label class="check" id="withCast"><input type="checkbox" name="portrait" checked>我会附上人物肖像</label>
+            <button class="minor gold" type="reset"><i data-i="reset"></i>恢复默认设定</button>
+          </form>
+        </details>
+      </div>
+      <div class="prompt-out">
+        <div class="prompt-head"><div><h3 id="promptTitle"></h3><div class="fine" id="kind"></div></div><button class="btn primary" data-copy="prompt"><i data-i="copy"></i>复制提示词</button></div>
+        <div id="promptText" tabindex="0"></div>
+        <div class="prompt-foot"><span id="charCount"></span><button class="minor" id="saveText"><i data-i="download"></i>另存为 TXT</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skill" class="chapter"><div class="wrap skill">
+  <div>
+    <div class="kicker"><span>04</span> Codex Skill</div>
+    <h2>把这套方法装进 Codex</h2>
+    <p>安装后输入 <code>$arm-wrestling</code>，就能按这套流程准备参考图、生成提示词和检查画面。</p>
+    <a class="minor gold" target="_blank" rel="noopener" href="https://github.com/LeoAI1988/grip/tree/main/skills/arm-wrestling">查看 Skill 源码 <i data-i="external"></i></a>
+  </div>
+  <div class="install">
+    <h3><span class="mono">01</span> 在终端运行</h3>
+    <div class="copy-block"><code id="install"></code><button class="squared" data-copy="install" title="复制安装指令" aria-label="复制安装指令"><i data-i="copy"></i></button></div>
+    <p class="fine">需要 Node.js、npx 和 Git。命令会为当前用户安装一个 Skill。安装后新开 Codex 会话。</p>
+    <h3><span class="mono">02</span> 在 Codex 里试一句</h3>
+    <div class="copy-block"><div id="demo"></div><button class="squared" data-copy="demo" title="复制调用示例" aria-label="复制调用示例"><i data-i="copy"></i></button></div>
+    <p class="fine">Skill 附带五张素材和四套模板。安装、整理素材无需模型密钥，实际生图使用当前环境中已授权的工具。</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <a href="#gallery" class="brand"><img src="./icon.svg" width="25" height="25" alt="">分镜实验室</a>
+  <span>我赢了我爸 · 掰手腕</span>
+  <a href="https://github.com/LeoAI1988/grip" rel="noopener" target="_blank">GitHub <i data-i="external"></i></a>
+  <a href="./licenses/" target="_blank">素材说明</a>
+  <a class="squared" href="#gallery" aria-label="返回顶部"><i data-i="up"></i></a>
+</div></footer>
+<dialog id="light" aria-label="查看大图"><div class="dialog-bar">
+  <h3 id="lightTitle"></h3>
+  <button id="fullHand" class="minor"><i data-i="zoom"></i><span>看握点</span></button>
+  <a id="downloadLight" download class="minor" aria-label="下载大图"><i data-i="download"></i>下载</a>
+  <button data-close class="squared" aria-label="关闭大图"><i data-i="close"></i></button>
+</div>
+<div class="light-main"><div id="lightStage"><img id="lightImg" alt=""></div>
+  <button class="float-btn" data-step="-1" aria-label="上一张大图"><i data-i="left"></i></button>
+  <button class="float-btn" data-step="1" aria-label="下一张大图"><i data-i="right"></i></button>
+</div>
+<div id="lightCaption"></div>
+</dialog>
+<dialog id="compare" aria-label="对照起始与获胜"><div class="dialog-bar"><h3 id="compareTitle">分镜对照</h3>
+<button class="minor" id="layout"><i data-i="split"></i><span>并排看</span></button>
+<button data-close class="squared" aria-label="关闭对照"><i data-i="close"></i></button></div>
+<div class="comparison-tabs"><button data-compare="pair" aria-pressed="true">起始与获胜</button><button data-compare="from3d">三维与成片</button><button data-compare="fix">修正前后</button></div><div id="compare-picks"><select aria-label="选择左图" id="leftShot"></select><select aria-label="选择右图" id="rightShot"></select></div>
+<div id="wipe">
+  <img id="endImage" alt="获胜画面"><img id="startImage" alt="起始画面">
+  <div class="divider"><i data-i="move"></i></div><input type="range" min="0" max="100" value="50" aria-label="拖动分隔线比较两张图">
+</div>
+<p class="fine" id="compareInfo"></p></dialog>
+<dialog id="movie" aria-label="三维同机位动画">
+<div class="dialog-bar"><h3>同机位 · 从握紧到触桌</h3><a href="./media/study.mp4" download class="minor"><i data-i="download"></i>MP4</a><button data-close class="squared" aria-label="关闭动画"><i data-i="close"></i></button></div>
+<video playsinline muted controls loop preload="none" poster="./preview/ready.webp" aria-label="以第五组三维人物和机位制作的落手过程" src="./media/study.mp4"></video>
+<p class="fine">在第五组工程中补做动作，按 24 帧/秒渲染，结尾保留短暂停顿。此为三维动作示意。</p></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>互动查看需要开启 JavaScript。也可在 <a href="https://github.com/LeoAI1988/grip">项目仓库</a> 直接读取分镜、模型和提示词。</noscript>
+</body>
+</html>

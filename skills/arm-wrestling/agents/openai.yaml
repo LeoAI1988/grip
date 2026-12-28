@@ -1,0 +1,4 @@
+interface:
+  display_name: "掰手腕分镜"
+  short_description: "从握法到肩背联动，生成和核验掰手腕起始、获胜两张分镜"
+  default_prompt: "使用 $arm-wrestling，根据我的人物参考做右手掰手腕的起始和获胜分镜，画面左边的人赢。"

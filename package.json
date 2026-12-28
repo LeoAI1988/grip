@@ -1,0 +1,16 @@
+{
+  "name": "arm-wrestling-storyboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "我赢了我爸 · 双人动作分镜实验室",
+  "scripts": {
+    "build": "esbuild src/viewer.js --bundle --format=iife --target=es2020 --minify --outfile=docs/assets/viewer.js && esbuild src/site.js --bundle --format=iife --target=es2020 --minify --outfile=docs/assets/site.js",
+    "check": "node tests/verify.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
